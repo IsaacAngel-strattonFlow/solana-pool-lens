@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Compare liquidity depth, price moves and trading activity across trending Solana pools.">
+  <title>Pool Lens · Solana liquidity dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="./" aria-label="Pool Lens home"><span class="brand-mark" aria-hidden="true"></span> Pool Lens</a>
+    <div class="mast-actions">
+      <button class="quiet" id="refresh" type="button">Refresh data</button>
+      <a class="source-link" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="network"><span aria-hidden="true"></span> SOLANA ON-CHAIN DATA</p>
+      <h1>Where liquidity <em>moves.</em></h1>
+      <p>Compare price moves with the trading activity and liquidity behind them across trending Solana pools.</p>
+      <p class="status" id="status" role="status">Loading pool and market data…</p>
+    </section>
+
+    <section class="summary" aria-label="Market overview">
+      <div><span>SOL price</span><strong id="sol-price">—</strong><small id="sol-move">24-hour change</small></div>
+      <div><span>Tracked liquidity</span><strong id="liquidity">—</strong><small id="pool-count">Across trending pools</small></div>
+      <div><span>Tracked 24h volume</span><strong id="volume">—</strong><small id="activity-summary">Across trending pools</small></div>
+    </section>
+
+    <section class="dashboard" aria-label="Liquidity analysis">
+      <article class="card chart-card" aria-labelledby="chart-title">
+        <header class="card-heading">
+          <div><h2 id="chart-title">Liquidity map</h2><p>24h move vs SOL · percentage points · symmetric log scale</p></div>
+          <div class="legend" aria-hidden="true"><span><i></i> Above SOL</span><span><i></i> Below SOL</span></div>
+        </header>
+        <div class="chart-frame">
+          <canvas id="scatter" role="img" aria-label="Scatter plot of liquidity and 24-hour change relative to SOL. Use the pool table for exact values."></canvas>
+          <p id="chart-message" class="chart-message" hidden></p>
+        </div>
+        <p class="chart-caption"><span>Pool liquidity · USD · log scale</span><span>Bubble area reflects 24h volume</span></p>
+      </article>
+
+      <article class="card details" aria-labelledby="detail-name">
+        <header class="card-heading"><div><p class="detail-label">SELECTED POOL</p><h2 id="detail-name">—</h2><p id="detail-dex">Select a pool in the table</p></div></header>
+        <dl class="detail-values">
+          <div><dt>Liquidity</dt><dd id="detail-liquidity">—</dd></div>
+          <div><dt>24h volume</dt><dd id="detail-volume">—</dd></div>
+          <div><dt>Volume / liquidity</dt><dd id="detail-turnover">—</dd></div>
+          <div><dt>24h price change</dt><dd id="detail-change">—</dd></div>
+          <div><dt>24h move vs SOL</dt><dd id="detail-relative">—</dd></div>
+        </dl>
+        <p class="balance-label">24h trade count <span id="trade-label">—</span></p>
+        <div class="balance" id="trade-balance" aria-hidden="true"><span></span><span></span></div>
+        <a class="pool-link" id="pool-link" href="https://www.geckoterminal.com/solana" target="_blank" rel="noopener">View on GeckoTerminal ↗</a>
+      </article>
+    </section>
+
+    <section class="card pool-card" aria-labelledby="pool-title">
+      <header class="card-heading">
+        <div><h2 id="pool-title">Trending pools</h2><p id="pool-caption">Select a pool to inspect its market activity.</p></div>
+        <button type="button" id="download" class="quiet small" disabled>Export CSV</button>
+      </header>
+      <div class="filters">
+        <label>Pool search <input id="query" type="search" placeholder="Pair, DEX or pool address"></label>
+        <label>Minimum liquidity <select id="threshold"><option value="0">All liquidity</option><option value="10000">$10,000+</option><option value="50000">$50,000+</option><option value="100000">$100,000+</option><option value="1000000">$1 million+</option></select></label>
+        <label>Sort by <select id="sort"><option value="volume">24h volume</option><option value="liquidity">Liquidity</option><option value="relative">Move vs SOL</option><option value="turnover">Volume / liquidity</option></select></label>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Pool results">
+        <table>
+          <thead><tr><th scope="col">Pool / DEX</th><th scope="col">Liquidity</th><th scope="col">24h volume</th><th scope="col">vs SOL</th><th scope="col">Vol / liq.</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5">Waiting for pool data…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="methods">
+      <summary>How the numbers are calculated</summary>
+      <p>The map subtracts SOL’s 24-hour percentage change from each pool’s base-token change. Positive values mean the pool’s base token rose more or declined less than SOL over the endpoints’ reported windows.</p>
+      <p>Volume / liquidity uses 24-hour dollar volume divided by the current liquidity snapshot. It measures activity relative to pool size and can move sharply in thin pools. Totals cover the trending sample shown by the feed. Buy and sell figures count trades.</p>
+      <p>On-chain pool data provided by <a href="https://www.geckoterminal.com/solana" target="_blank" rel="noopener">GeckoTerminal</a>. SOL market data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>.</p>
+    </details>
+  </main>
+  <footer class="shell footer"><span>Pool Lens · Solana liquidity dashboard</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API ↗</a></footer>
+</body>
+</html>
