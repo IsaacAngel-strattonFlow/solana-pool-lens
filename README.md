@@ -14,6 +14,14 @@ python3 -m http.server 8127
 
 Open [localhost:8127](http://localhost:8127). To use a different port, set `PORT` from `.env.example` in your shell and run `python3 -m http.server "${PORT:-8127}"`. There are no API keys or build dependencies. The same files run on GitHub Pages.
 
+## Run tests
+
+The data logic behind the liquidity filter, pool selection and CSV export is covered by Node's built-in test runner (Node 18 or newer). No install step is needed:
+
+```sh
+node --test tests/
+```
+
 ## How CoinGecko API is used
 
 Pool Lens reads CoinGecko API's public `/coins/markets` for SOL's USD quote and 24-hour price change. Every pool is compared with that market anchor in percentage points. The app displays the quote and credits [CoinGecko API](https://www.coingecko.com/en/api). The CoinGecko-operated [GeckoTerminal public API](https://api.geckoterminal.com/docs/index.html) provides liquidity, price changes, volume and trade counts.

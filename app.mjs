@@ -111,6 +111,18 @@ function choose(address, fromChart = false) {
   }
   renderDetails();
   renderChart();
+  revealDetails();
+}
+
+function revealDetails() {
+  if (!window.matchMedia('(max-width: 660px)').matches) return;
+  const details = document.querySelector('.details');
+  const {top, bottom} = details.getBoundingClientRect();
+  if (top >= 0 && bottom <= window.innerHeight) return;
+  details.scrollIntoView({
+    block: 'start',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
 }
 
 function renderTable() {
