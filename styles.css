@@ -89,6 +89,8 @@ tr.is-selected { background: #28233d; }
 .methods summary { color: var(--text); cursor: pointer; }
 .footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; min-height: 65px; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
 
+.footer nav { display: flex; gap: 7px 14px; flex-wrap: wrap; }
+
 @media (max-width: 860px) {
   .dashboard { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .legend { gap: 6px; }
